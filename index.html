@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LapScore — AI-Powered Laptop Performance, Value & Future-Readiness Analyzer. Discover whether your laptop is actually good, valuable, efficient, and future-ready.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>LapScore — AI-Powered Laptop Performance Analyzer</title>
+
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ Background Environment ═══ -->
+  <div class="bg-environment" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--red"></div>
+    <div class="bg-glow bg-glow--gold"></div>
+    <div class="bg-glow bg-glow--cyan"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <!-- Logo -->
+      <a href="#" class="nav__logo" aria-label="LapScore Home">
+        <div class="nav__logo-icon">LS</div>
+        <span>Lap<span class="nav__logo-accent">Score</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home" class="nav__link active">Home</a></li>
+        <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+        <li><a href="#features" class="nav__link">Features</a></li>
+        <li><a href="#use-cases" class="nav__link">Use Cases</a></li>
+        <li><a href="#faq" class="nav__link">FAQ</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav__actions">
+        <!-- Theme toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Primary CTA -->
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--primary" id="navCta">
+          Check Your Laptop Score
+          <span class="btn__arrow">→</span>
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button class="nav__hamburger" id="navHamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="nav__mobile-menu" id="mobileMenu" role="menu">
+      <a href="#home" class="nav__mobile-link" role="menuitem">Home</a>
+      <a href="#how-it-works" class="nav__mobile-link" role="menuitem">How It Works</a>
+      <a href="#features" class="nav__mobile-link" role="menuitem">Features</a>
+      <a href="#use-cases" class="nav__mobile-link" role="menuitem">Use Cases</a>
+      <a href="#faq" class="nav__mobile-link" role="menuitem">FAQ</a>
+      <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--primary btn--large nav__mobile-cta" role="menuitem">
+        Check Your Laptop Score
+        <span class="btn__arrow">→</span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+  <!-- ═══ Hero Section ═══ -->
+  <section class="hero section" id="home">
+    <div class="container hero__inner">
+      <!-- Left: Content -->
+      <div class="hero__content">
+        <div class="hero__badge reveal">
+          <span class="hero__badge-dot"></span>
+          AI-Powered Laptop Intelligence
+        </div>
+
+        <h1 class="hero__title reveal reveal--delay-1">
+          <span class="hero__title-line">Your Laptop Has a Score.</span>
+          <span class="hero__title-line"><span class="hero__title-accent">Discover It.</span></span>
+        </h1>
+
+        <p class="hero__supporting-headline reveal reveal--delay-2">
+          Performance. Value. Efficiency. Future-readiness. <strong>One intelligent score.</strong>
+        </p>
+
+        <p class="hero__subtitle reveal reveal--delay-2">
+          Stop guessing whether your laptop is actually worth the money. 
+          Analyze its hardware, performance, efficiency, value and future potential with LapScore.
+        </p>
+
+        <div class="hero__cta-group reveal reveal--delay-3">
+          <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--hero-primary" id="heroCta" aria-label="Analyze your laptop's performance score">
+            <span class="btn__shine"></span>
+            <span class="btn__text">Analyze My Laptop</span>
+            <span class="btn__arrow">→</span>
+            <span class="btn__ripple-container"></span>
+          </a>
+          <a href="#features" class="btn btn--outline btn--large" aria-label="Explore LapScore features">
+            Explore Features
+            <span class="btn__arrow-down">↓</span>
+          </a>
+        </div>
+
+        <p class="hero__trust reveal reveal--delay-4">
+          Built to turn complicated laptop specifications into an understandable decision.
+        </p>
+
+        <div class="hero__stats reveal reveal--delay-5">
+          <div class="hero__stat">
+            <span class="hero__stat-value" data-count="50000">0<span class="accent">+</span></span>
+            <span class="hero__stat-label">Laptops Analyzed</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-value" data-count="12">0<span class="accent">+</span></span>
+            <span class="hero__stat-label">Score Dimensions</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-value">4.9<span class="accent">★</span></span>
+            <span class="hero__stat-label">User Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 3D Laptop Scene -->
+      <div class="hero__scene reveal reveal--scale reveal--delay-2" id="heroScene">
+        <div class="laptop-3d" id="laptop3d">
+          <!-- Laptop Screen -->
+          <div class="laptop__screen">
+            <div class="laptop__screen-bezel">
+              <div class="laptop__screen-content">
+                <div class="laptop__screen-glow"></div>
+
+                <!-- Screen Header -->
+                <div class="screen-header">
+                  <span class="screen-header__brand">LAPSCORE</span>
+                </div>
+
+                <!-- Score Ring -->
+                <div class="score-ring-container">
+                  <svg class="score-ring" viewBox="0 0 110 110">
+                    <defs>
+                      <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#e63946"/>
+                        <stop offset="60%" style="stop-color:#f0a500"/>
+                        <stop offset="100%" style="stop-color:#4ade80"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="score-ring__bg" cx="55" cy="55" r="50"/>
+                    <circle class="score-ring__progress" id="scoreRing" cx="55" cy="55" r="50"/>
+                  </svg>
+                  <div class="score-value">
+                    <span class="score-value__number" id="scoreNumber">0</span>
+                    <span class="score-value__max">/ 1000</span>
+                    <span class="score-value__label" id="scoreLabel">Analyzing...</span>
+                  </div>
+                </div>
+
+                <!-- Screen Dimension Bars -->
+                <div class="screen-dimensions">
+                  <div class="screen-dim" data-dim-target="92">
+                    <div class="screen-dim__header">
+                      <span class="screen-dim__name">Performance</span>
+                      <span class="screen-dim__pct" id="dimPerf">0%</span>
+                    </div>
+                    <div class="screen-dim__track">
+                      <div class="screen-dim__fill screen-dim__fill--perf" id="dimPerfBar"></div>
+                    </div>
+                  </div>
+                  <div class="screen-dim" data-dim-target="88">
+                    <div class="screen-dim__header">
+                      <span class="screen-dim__name">Value</span>
+                      <span class="screen-dim__pct" id="dimVal">0%</span>
+                    </div>
+                    <div class="screen-dim__track">
+                      <div class="screen-dim__fill screen-dim__fill--val" id="dimValBar"></div>
+                    </div>
+                  </div>
+                  <div class="screen-dim" data-dim-target="91">
+                    <div class="screen-dim__header">
+                      <span class="screen-dim__name">Future Ready</span>
+                      <span class="screen-dim__pct" id="dimFut">0%</span>
+                    </div>
+                    <div class="screen-dim__track">
+                      <div class="screen-dim__fill screen-dim__fill--fut" id="dimFutBar"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Laptop Base -->
+          <div class="laptop__base"></div>
+
+          <!-- Laptop Shadow -->
+          <div class="laptop__shadow"></div>
+        </div>
+
+        <!-- Floating Spec Cards -->
+        <div class="floating-cards" aria-hidden="true">
+          <div class="floating-card floating-card--cpu">
+            <div class="floating-card__icon floating-card__icon--cpu">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <div class="floating-card__info">
+              <span class="floating-card__label">CPU</span>
+              <span class="floating-card__value">i7-13700H</span>
+            </div>
+            <span class="floating-card__status floating-card__status--green"></span>
+          </div>
+
+          <div class="floating-card floating-card--gpu">
+            <div class="floating-card__icon floating-card__icon--gpu">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+            </div>
+            <div class="floating-card__info">
+              <span class="floating-card__label">GPU</span>
+              <span class="floating-card__value">RTX 4060</span>
+            </div>
+            <span class="floating-card__status floating-card__status--green"></span>
+          </div>
+
+          <div class="floating-card floating-card--ram">
+            <div class="floating-card__icon floating-card__icon--ram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M4 15h16"/><path d="M8 15v-2"/><path d="M16 15v-2"/><path d="M12 15v-2"/></svg>
+            </div>
+            <div class="floating-card__info">
+              <span class="floating-card__label">RAM</span>
+              <span class="floating-card__value">32 GB</span>
+            </div>
+            <span class="floating-card__status floating-card__status--green"></span>
+          </div>
+
+          <div class="floating-card floating-card--ssd">
+            <div class="floating-card__icon floating-card__icon--ssd">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            </div>
+            <div class="floating-card__info">
+              <span class="floating-card__label">SSD</span>
+              <span class="floating-card__value">1 TB NVMe</span>
+            </div>
+            <span class="floating-card__status floating-card__status--green"></span>
+          </div>
+
+          <div class="floating-card floating-card--battery">
+            <div class="floating-card__icon floating-card__icon--battery">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/></svg>
+            </div>
+            <div class="floating-card__info">
+              <span class="floating-card__label">Battery</span>
+              <span class="floating-card__value">86 Wh</span>
+            </div>
+            <span class="floating-card__status floating-card__status--gold"></span>
+          </div>
+
+          <div class="floating-card floating-card--display">
+            <div class="floating-card__icon floating-card__icon--display">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="floating-card__info">
+              <span class="floating-card__label">Display</span>
+              <span class="floating-card__value">2.8K 120Hz</span>
+            </div>
+            <span class="floating-card__status floating-card__status--green"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STORY 1 — The Question ═══ -->
+  <section class="section story story--question" id="story-question">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          The Question
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">A Laptop Is More Than a <span class="hero__title-accent">Specification Sheet.</span></h2>
+      </div>
+
+      <div class="story-question__layout">
+        <!-- Floating 3D Spec Sheet -->
+        <div class="spec-sheet reveal reveal--scale" id="specSheet">
+          <div class="spec-sheet__inner">
+            <div class="spec-sheet__header">
+              <span class="spec-sheet__badge">RAW SPECIFICATIONS</span>
+              <div class="spec-sheet__status spec-sheet__status--confused">
+                <span class="spec-sheet__status-dot"></span>
+                Unclear Picture
+              </div>
+            </div>
+
+            <div class="spec-sheet__rows" id="specRows">
+              <div class="spec-row" data-delay="0">
+                <span class="spec-row__label">CPU</span>
+                <span class="spec-row__raw">Intel Core i7-13700H 14C/20T 5.0GHz</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">High-Tier Performance</span>
+              </div>
+              <div class="spec-row" data-delay="1">
+                <span class="spec-row__label">GPU</span>
+                <span class="spec-row__raw">NVIDIA RTX 4060 8GB GDDR6 140W</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">Strong GPU Balance</span>
+              </div>
+              <div class="spec-row" data-delay="2">
+                <span class="spec-row__label">RAM</span>
+                <span class="spec-row__raw">32GB DDR5-5600 Dual Channel</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">Future-Proof Memory</span>
+              </div>
+              <div class="spec-row" data-delay="3">
+                <span class="spec-row__label">SSD</span>
+                <span class="spec-row__raw">1TB PCIe 4.0 NVMe M.2 SSD</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">Fast Storage</span>
+              </div>
+              <div class="spec-row" data-delay="4">
+                <span class="spec-row__label">Display</span>
+                <span class="spec-row__raw">16" 2560×1600 IPS 165Hz 100% sRGB</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">Excellent Display</span>
+              </div>
+              <div class="spec-row" data-delay="5">
+                <span class="spec-row__label">Battery</span>
+                <span class="spec-row__raw">86Wh Li-Ion 140W USB-C PD</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">Above Average</span>
+              </div>
+              <div class="spec-row" data-delay="6">
+                <span class="spec-row__label">Price</span>
+                <span class="spec-row__raw">$1,499 MSRP (Current Gen)</span>
+                <span class="spec-row__arrow">→</span>
+                <span class="spec-row__smart">Strong Value</span>
+              </div>
+            </div>
+
+            <div class="spec-sheet__footer" id="specFooter">
+              <div class="spec-sheet__transform">
+                <span class="spec-sheet__from">Complex Specifications</span>
+                <svg width="32" height="16" viewBox="0 0 32 16" fill="none" aria-hidden="true"><path d="M0 8h28m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="spec-sheet__to">Intelligent Understanding</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supporting copy -->
+        <div class="story-question__copy reveal reveal--delay-3">
+          <p class="story-question__text">
+            Two laptops can have similar specifications and completely different real-world value. 
+            A powerful processor does not automatically mean a balanced machine. A large RAM number 
+            does not tell the whole story. Price, thermals, battery, GPU capability, display, 
+            upgrade potential and workload all matter.
+          </p>
+          <a href="#story-intelligence" class="btn btn--outline btn--large story__cta">
+            See How LapScore Thinks
+            <span class="btn__arrow-down">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STORY 2 — The Intelligence ═══ -->
+  <section class="section story story--intelligence" id="story-intelligence">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          The Intelligence
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">We Turn Specifications Into <span class="hero__title-accent">Intelligence.</span></h2>
+      </div>
+
+      <!-- AI Neural Network Visualization -->
+      <div class="ai-network reveal reveal--scale" id="aiNetwork">
+        <div class="ai-network__canvas-wrap">
+          <canvas id="networkCanvas" aria-hidden="true"></canvas>
+        </div>
+
+        <!-- Input Hardware Nodes (Left) -->
+        <div class="ai-node ai-node--input ai-node--cpu" data-node="cpu">
+          <div class="ai-node__icon feature-card__icon--red">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+          </div>
+          <span class="ai-node__label">CPU</span>
+        </div>
+        <div class="ai-node ai-node--input ai-node--gpu" data-node="gpu">
+          <div class="ai-node__icon feature-card__icon--gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M14 12h4"/></svg>
+          </div>
+          <span class="ai-node__label">GPU</span>
+        </div>
+        <div class="ai-node ai-node--input ai-node--ram" data-node="ram">
+          <div class="ai-node__icon feature-card__icon--cyan">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M4 15h16M8 15v-2M16 15v-2M12 15v-2"/></svg>
+          </div>
+          <span class="ai-node__label">RAM</span>
+        </div>
+        <div class="ai-node ai-node--input ai-node--storage" data-node="storage">
+          <div class="ai-node__icon feature-card__icon--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5M3 12A9 3 0 0 0 21 12"/></svg>
+          </div>
+          <span class="ai-node__label">Storage</span>
+        </div>
+        <div class="ai-node ai-node--input ai-node--display" data-node="display">
+          <div class="ai-node__icon feature-card__icon--orange">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <span class="ai-node__label">Display</span>
+        </div>
+        <div class="ai-node ai-node--input ai-node--battery" data-node="battery">
+          <div class="ai-node__icon feature-card__icon--purple">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+          </div>
+          <span class="ai-node__label">Battery</span>
+        </div>
+
+        <!-- Central AI Node -->
+        <div class="ai-node ai-node--central" data-node="core">
+          <div class="ai-node__core-ring"></div>
+          <div class="ai-node__core-ring ai-node__core-ring--outer"></div>
+          <div class="ai-node__core-inner">
+            <span class="ai-node__core-text">LAPSCORE</span>
+            <span class="ai-node__core-sub">AI ENGINE</span>
+          </div>
+        </div>
+
+        <!-- Output Intelligence Nodes (Right) -->
+        <div class="ai-node ai-node--output ai-node--perf">
+          <span class="ai-node__out-label">Performance</span>
+        </div>
+        <div class="ai-node ai-node--output ai-node--efficiency">
+          <span class="ai-node__out-label">Efficiency</span>
+        </div>
+        <div class="ai-node ai-node--output ai-node--value">
+          <span class="ai-node__out-label">Value</span>
+        </div>
+        <div class="ai-node ai-node--output ai-node--bottleneck">
+          <span class="ai-node__out-label">Bottleneck</span>
+        </div>
+        <div class="ai-node ai-node--output ai-node--future">
+          <span class="ai-node__out-label">Future-readiness</span>
+        </div>
+        <div class="ai-node ai-node--output ai-node--upgrade">
+          <span class="ai-node__out-label">Upgrade Potential</span>
+        </div>
+
+        <!-- Processing Pipeline -->
+        <div class="ai-pipeline" id="aiPipeline">
+          <div class="ai-pipeline__step" data-step="1"><span>INPUT</span></div>
+          <div class="ai-pipeline__arrow">▼</div>
+          <div class="ai-pipeline__step" data-step="2"><span>HARDWARE ANALYSIS</span></div>
+          <div class="ai-pipeline__arrow">▼</div>
+          <div class="ai-pipeline__step" data-step="3"><span>BALANCE CHECK</span></div>
+          <div class="ai-pipeline__arrow">▼</div>
+          <div class="ai-pipeline__step" data-step="4"><span>VALUE ANALYSIS</span></div>
+          <div class="ai-pipeline__arrow">▼</div>
+          <div class="ai-pipeline__step" data-step="5"><span>FUTURE ANALYSIS</span></div>
+          <div class="ai-pipeline__arrow">▼</div>
+          <div class="ai-pipeline__step ai-pipeline__step--final" data-step="6"><span>LAPSCORE</span></div>
+        </div>
+      </div>
+
+      <!-- Copy + CTA -->
+      <div class="story-intelligence__copy reveal reveal--delay-2">
+        <p class="story-intelligence__text">
+          LapScore looks beyond individual specifications. It evaluates how the components work 
+          together, how well they match your workload, what the laptop may be worth, and how 
+          prepared it is for the years ahead.
+        </p>
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--primary btn--large story__cta">
+          Let AI Analyze Mine
+          <span class="btn__arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STORY 3 — The Score ═══ -->
+  <section class="section story story--score" id="story-score">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          The Score
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">From Hundreds of Specifications to <span class="hero__title-accent">One Simple Answer.</span></h2>
+      </div>
+
+      <!-- Score Reveal Visualization -->
+      <div class="score-reveal reveal reveal--scale" id="scoreReveal">
+        <!-- Floating Spec Fragments -->
+        <div class="score-fragments" id="scoreFragments" aria-hidden="true">
+          <span class="score-frag" data-frag="0">14-Core CPU</span>
+          <span class="score-frag" data-frag="1">DDR5</span>
+          <span class="score-frag" data-frag="2">RTX 4060</span>
+          <span class="score-frag" data-frag="3">NVMe</span>
+          <span class="score-frag" data-frag="4">165Hz</span>
+          <span class="score-frag" data-frag="5">86Wh</span>
+          <span class="score-frag" data-frag="6">$1,499</span>
+          <span class="score-frag" data-frag="7">2.8K IPS</span>
+          <span class="score-frag" data-frag="8">PCIe 4.0</span>
+          <span class="score-frag" data-frag="9">5GHz</span>
+          <span class="score-frag" data-frag="10">GDDR6</span>
+          <span class="score-frag" data-frag="11">USB-C PD</span>
+        </div>
+
+        <!-- Central Score Panel -->
+        <div class="score-reveal__panel" id="scoreRevealPanel">
+          <div class="score-reveal__glow" aria-hidden="true"></div>
+
+          <div class="score-reveal__ring-container">
+            <svg class="score-reveal__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="revealGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#e63946"/>
+                  <stop offset="50%" style="stop-color:#f0a500"/>
+                  <stop offset="100%" style="stop-color:#4ade80"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="4"/>
+              <circle class="score-reveal__ring-progress" id="revealRing" cx="100" cy="100" r="90" fill="none" stroke="url(#revealGradient)" stroke-width="4" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 100 100)"/>
+            </svg>
+
+            <div class="score-reveal__center">
+              <span class="score-reveal__number" id="revealNumber">0</span>
+              <span class="score-reveal__brand">LAPSCORE</span>
+              <span class="score-reveal__rating" id="revealRating">Analyzing...</span>
+            </div>
+          </div>
+
+          <!-- Dimension Scores -->
+          <div class="score-reveal__dims">
+            <div class="score-reveal__dim">
+              <span class="score-reveal__dim-label">Performance</span>
+              <span class="score-reveal__dim-val" data-reveal-dim="92">—</span>
+            </div>
+            <div class="score-reveal__dim">
+              <span class="score-reveal__dim-label">Value</span>
+              <span class="score-reveal__dim-val" data-reveal-dim="88">—</span>
+            </div>
+            <div class="score-reveal__dim">
+              <span class="score-reveal__dim-label">Efficiency</span>
+              <span class="score-reveal__dim-val" data-reveal-dim="84">—</span>
+            </div>
+            <div class="score-reveal__dim">
+              <span class="score-reveal__dim-label">Future-ready</span>
+              <span class="score-reveal__dim-val" data-reveal-dim="91">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy + CTA -->
+      <div class="story-score__copy reveal reveal--delay-2">
+        <p class="story-score__text">
+          No complicated spreadsheet. No confusing benchmark charts. Just a clear, data-driven 
+          picture of what your laptop can do and whether it is worth your money.
+        </p>
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--hero-primary story__cta">
+          <span class="btn__shine"></span>
+          <span class="btn__text">Check My Laptop Score</span>
+          <span class="btn__arrow">→</span>
+          <span class="btn__ripple-container"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STORY 4 — The Value ═══ -->
+  <section class="section story story--value" id="story-value">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          The Value
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">Performance Is Only Half the <span class="hero__title-accent">Story.</span></h2>
+        <p class="section__description">The real question is: Is your laptop worth what you paid for it?</p>
+      </div>
+
+      <!-- Price Intelligence Scene -->
+      <div class="value-scene reveal reveal--scale" id="valueScene">
+        <div class="value-cards">
+          <!-- Your Price Card -->
+          <div class="value-card value-card--price">
+            <span class="value-card__label">Your Price</span>
+            <span class="value-card__amount" id="valPrice">₹0</span>
+            <span class="value-card__sub">Paid / MSRP</span>
+          </div>
+
+          <!-- VS Indicator -->
+          <div class="value-vs">
+            <span class="value-vs__text">vs</span>
+            <div class="value-vs__line"></div>
+          </div>
+
+          <!-- Fair Value Card -->
+          <div class="value-card value-card--fair">
+            <span class="value-card__label">Estimated Fair Value</span>
+            <span class="value-card__amount value-card__amount--green" id="valFair">₹0</span>
+            <span class="value-card__sub">Data-driven assessment</span>
+          </div>
+        </div>
+
+        <!-- Value Score -->
+        <div class="value-score-panel" id="valueScorePanel">
+          <div class="value-score__header">
+            <span class="value-score__title">Value Score</span>
+          </div>
+          <div class="value-score__ring-wrap">
+            <svg class="value-score__ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5"/>
+              <circle class="value-score__ring-fill" id="valueRing" cx="60" cy="60" r="52" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="value-score__center">
+              <span class="value-score__number" id="valueNumber">0</span>
+              <span class="value-score__max">/ 100</span>
+            </div>
+          </div>
+          <span class="value-score__verdict" id="valueVerdict">Calculating...</span>
+        </div>
+
+        <!-- Three States -->
+        <div class="value-states">
+          <div class="value-state value-state--great" id="valueStateGreat">
+            <span class="value-state__dot"></span>
+            <span class="value-state__text">Great Value</span>
+          </div>
+          <div class="value-state value-state--fair">
+            <span class="value-state__dot"></span>
+            <span class="value-state__text">Fair Value</span>
+          </div>
+          <div class="value-state value-state--over">
+            <span class="value-state__dot"></span>
+            <span class="value-state__text">Overpriced</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-value__copy reveal reveal--delay-2">
+        <p class="story-value__text">
+          LapScore considers the relationship between hardware capability, workload, specifications 
+          and price to help you understand whether you're getting strong value. An estimated 
+          fair value based on data-driven assessment.
+        </p>
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--primary btn--large story__cta">
+          Find My Laptop's Value
+          <span class="btn__arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STORY 5 — The Future ═══ -->
+  <section class="section story story--future" id="story-future">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          The Future
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">A Good Laptop Today Shouldn't Become a <span class="hero__title-accent">Bad Laptop Tomorrow.</span></h2>
+      </div>
+
+      <div class="future-scene reveal reveal--scale" id="futureScene">
+        <!-- Timeline -->
+        <div class="future-timeline" id="futureTimeline">
+          <div class="future-timeline__track"></div>
+          <div class="future-timeline__fill" id="timelineFill"></div>
+          <div class="future-year" data-year="0"><span>2026</span></div>
+          <div class="future-year" data-year="1"><span>2027</span></div>
+          <div class="future-year" data-year="2"><span>2028</span></div>
+          <div class="future-year" data-year="3"><span>2029</span></div>
+          <div class="future-year" data-year="4"><span>2030</span></div>
+        </div>
+
+        <!-- Longevity Indicators -->
+        <div class="future-indicators" id="futureIndicators">
+          <div class="future-ind" data-ind-val="94">
+            <div class="future-ind__icon" style="color: var(--accent-red);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+            </div>
+            <span class="future-ind__name">CPU Longevity</span>
+            <div class="future-ind__bar"><div class="future-ind__fill" id="futIndCpu"></div></div>
+            <span class="future-ind__pct" id="futPctCpu">0%</span>
+          </div>
+          <div class="future-ind" data-ind-val="88">
+            <div class="future-ind__icon" style="color: var(--accent-gold);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M14 12h4"/></svg>
+            </div>
+            <span class="future-ind__name">GPU Longevity</span>
+            <div class="future-ind__bar"><div class="future-ind__fill" id="futIndGpu"></div></div>
+            <span class="future-ind__pct" id="futPctGpu">0%</span>
+          </div>
+          <div class="future-ind" data-ind-val="96">
+            <div class="future-ind__icon" style="color: var(--accent-cyan);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M4 15h16"/></svg>
+            </div>
+            <span class="future-ind__name">RAM Headroom</span>
+            <div class="future-ind__bar"><div class="future-ind__fill" id="futIndRam"></div></div>
+            <span class="future-ind__pct" id="futPctRam">0%</span>
+          </div>
+          <div class="future-ind" data-ind-val="85">
+            <div class="future-ind__icon" style="color: #4ade80;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5M3 12A9 3 0 0 0 21 12"/></svg>
+            </div>
+            <span class="future-ind__name">Storage</span>
+            <div class="future-ind__bar"><div class="future-ind__fill" id="futIndSto"></div></div>
+            <span class="future-ind__pct" id="futPctSto">0%</span>
+          </div>
+          <div class="future-ind" data-ind-val="90">
+            <div class="future-ind__icon" style="color: #a855f7;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <span class="future-ind__name">OS Potential</span>
+            <div class="future-ind__bar"><div class="future-ind__fill" id="futIndOs"></div></div>
+            <span class="future-ind__pct" id="futPctOs">0%</span>
+          </div>
+          <div class="future-ind" data-ind-val="82">
+            <div class="future-ind__icon" style="color: #fb923c;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <span class="future-ind__name">AI Readiness</span>
+            <div class="future-ind__bar"><div class="future-ind__fill" id="futIndAi"></div></div>
+            <span class="future-ind__pct" id="futPctAi">0%</span>
+          </div>
+        </div>
+
+        <!-- Future Result -->
+        <div class="future-result" id="futureResult">
+          <div class="future-result__badge">Future-Ready</div>
+          <div class="future-result__score">
+            <span class="future-result__num" id="futureNum">0</span>
+            <span class="future-result__max">/ 100</span>
+          </div>
+          <p class="future-result__years">4+ Years Estimated Use</p>
+          <p class="future-result__disclaimer">Estimated future-use period based on configuration and workload.</p>
+        </div>
+      </div>
+
+      <div class="story-future__copy reveal reveal--delay-2">
+        <p class="story-future__text">
+          LapScore helps you understand not only what your laptop can do today, but how prepared 
+          its configuration may be for future workloads.
+        </p>
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--primary btn--large story__cta">
+          Check Future-Readiness
+          <span class="btn__arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ How It Works Section ═══ -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          How It Works
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">From Specs to Score in <span class="hero__title-accent">Seconds</span></h2>
+        <p class="section__description">Four simple steps. Zero guesswork. One intelligent score that tells you everything.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal reveal--delay-1">
+          <div class="step-card__number">01</div>
+          <h3 class="step-card__title">Enter Specs</h3>
+          <p class="step-card__desc">Input your laptop model or hardware specifications — CPU, GPU, RAM, storage, and more.</p>
+        </div>
+        <div class="step-card reveal reveal--delay-2">
+          <div class="step-card__number">02</div>
+          <h3 class="step-card__title">AI Analysis</h3>
+          <p class="step-card__desc">Our AI engine benchmarks your hardware against thousands of data points in real time.</p>
+        </div>
+        <div class="step-card reveal reveal--delay-3">
+          <div class="step-card__number">03</div>
+          <h3 class="step-card__title">Get Your Score</h3>
+          <p class="step-card__desc">Receive a comprehensive LapScore across performance, value, efficiency, and future-readiness.</p>
+        </div>
+        <div class="step-card reveal reveal--delay-4">
+          <div class="step-card__number">04</div>
+          <h3 class="step-card__title">Decide Smart</h3>
+          <p class="step-card__desc">Use actionable insights to upgrade, buy, or optimize — with full confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Feature Constellation ═══ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          Intelligence Report
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">One Laptop. A Complete <span class="hero__title-accent">Intelligence Report.</span></h2>
+      </div>
+
+      <div class="features-grid features-grid--constellation">
+        <!-- 1. AI Laptop Score -->
+        <div class="feature-card reveal reveal--delay-1">
+          <div class="feature-card__icon feature-card__icon--red">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          </div>
+          <h3 class="feature-card__title">AI Laptop Score</h3>
+          <p class="feature-card__desc">Overall 0–1000 score. Your laptop's complete capability in a single, data-driven number.</p>
+        </div>
+
+        <!-- 2. AI Verdict -->
+        <div class="feature-card reveal reveal--delay-2">
+          <div class="feature-card__icon feature-card__icon--gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="feature-card__title">AI Verdict</h3>
+          <p class="feature-card__desc">An easy-to-understand explanation of what your laptop's score means for your real-world use.</p>
+        </div>
+
+        <!-- 3. Component Analysis -->
+        <div class="feature-card reveal reveal--delay-3">
+          <div class="feature-card__icon feature-card__icon--cyan">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+          </div>
+          <h3 class="feature-card__title">Component Analysis</h3>
+          <p class="feature-card__desc">Deep analysis of CPU, GPU, RAM, storage, display and battery — individually and as a system.</p>
+        </div>
+
+        <!-- 4. Price Intelligence -->
+        <div class="feature-card reveal reveal--delay-4">
+          <div class="feature-card__icon feature-card__icon--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 class="feature-card__title">Price Intelligence</h3>
+          <p class="feature-card__desc">Estimated fair-value assessment based on hardware capability relative to market pricing.</p>
+        </div>
+
+        <!-- 5. Value Score -->
+        <div class="feature-card reveal reveal--delay-5">
+          <div class="feature-card__icon feature-card__icon--gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg>
+          </div>
+          <h3 class="feature-card__title">Value Score</h3>
+          <p class="feature-card__desc">Understand whether the laptop offers strong value for what it delivers — or whether it's overpriced.</p>
+        </div>
+
+        <!-- 6. Bottleneck Analyzer -->
+        <div class="feature-card reveal reveal--delay-6">
+          <div class="feature-card__icon feature-card__icon--red">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 class="feature-card__title">Bottleneck Analyzer</h3>
+          <p class="feature-card__desc">Identify important performance limitations — know exactly what's holding your laptop back.</p>
+        </div>
+
+        <!-- 7. Thermal & Efficiency -->
+        <div class="feature-card reveal reveal--delay-1">
+          <div class="feature-card__icon feature-card__icon--orange">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+          </div>
+          <h3 class="feature-card__title">Thermal & Efficiency</h3>
+          <p class="feature-card__desc">Understand performance efficiency — how well your system manages thermals and power delivery.</p>
+        </div>
+
+        <!-- 8. Battery Estimates -->
+        <div class="feature-card reveal reveal--delay-2">
+          <div class="feature-card__icon feature-card__icon--purple">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/></svg>
+          </div>
+          <h3 class="feature-card__title">Battery Estimates</h3>
+          <p class="feature-card__desc">Explore estimated battery behavior across different workloads — from light browsing to heavy editing.</p>
+        </div>
+
+        <!-- 9. Future-Proofing -->
+        <div class="feature-card reveal reveal--delay-3">
+          <div class="feature-card__icon feature-card__icon--cyan">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="feature-card__title">Future-Proofing</h3>
+          <p class="feature-card__desc">Understand how long your hardware may remain relevant — estimated future-readiness for years ahead.</p>
+        </div>
+
+        <!-- 10. Upgrade Recommendations -->
+        <div class="feature-card reveal reveal--delay-4">
+          <div class="feature-card__icon feature-card__icon--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3 class="feature-card__title">Upgrade Recommendations</h3>
+          <p class="feature-card__desc">See potential improvements — which upgrades will deliver the biggest boost to your overall score.</p>
+        </div>
+
+        <!-- 11. 2026 Alternatives -->
+        <div class="feature-card reveal reveal--delay-5">
+          <div class="feature-card__icon feature-card__icon--orange">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+          </div>
+          <h3 class="feature-card__title">2026 Alternatives</h3>
+          <p class="feature-card__desc">Explore alternative laptop choices — see what else is available at similar performance and price tiers.</p>
+        </div>
+      </div>
+
+      <!-- Feature CTA -->
+      <div class="feature-cta reveal reveal--delay-2">
+        <p class="feature-cta__text">Ready to discover what your laptop is really worth?</p>
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--hero-primary">
+          <span class="btn__shine"></span>
+          <span class="btn__text">Check Your Laptop Score</span>
+          <span class="btn__arrow">→</span>
+          <span class="btn__ripple-container"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Who Is LapScore For? ═══ -->
+  <section class="section" id="use-cases">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          Built For You
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">Built Around How You Actually <span class="hero__title-accent">Use</span> Your Laptop.</h2>
+      </div>
+
+      <div class="usecase-grid">
+        <div class="usecase-card reveal reveal--delay-1">
+          <div class="usecase-card__icon">🎮</div>
+          <h3 class="usecase-card__title">Gaming & Streaming</h3>
+          <p class="usecase-card__desc">Analyze gaming-focused performance, GPU capability, resolution and workload balance.</p>
+          <div class="usecase-card__tags">
+            <span>GPU</span><span>FPS</span><span>Thermals</span>
+          </div>
+        </div>
+
+        <div class="usecase-card reveal reveal--delay-2">
+          <div class="usecase-card__icon">🎬</div>
+          <h3 class="usecase-card__title">Video Editing & Animation</h3>
+          <p class="usecase-card__desc">Understand whether the configuration is suitable for demanding creative workloads.</p>
+          <div class="usecase-card__tags">
+            <span>CPU</span><span>RAM</span><span>Render</span>
+          </div>
+        </div>
+
+        <div class="usecase-card reveal reveal--delay-3">
+          <div class="usecase-card__icon">💻</div>
+          <h3 class="usecase-card__title">Coding & Development</h3>
+          <p class="usecase-card__desc">Evaluate CPU, RAM, storage and overall development workload capability.</p>
+          <div class="usecase-card__tags">
+            <span>CPU</span><span>SSD</span><span>RAM</span>
+          </div>
+        </div>
+
+        <div class="usecase-card reveal reveal--delay-4">
+          <div class="usecase-card__icon">🤖</div>
+          <h3 class="usecase-card__title">AI & Data Science</h3>
+          <p class="usecase-card__desc">Analyze hardware characteristics relevant to AI and data workloads.</p>
+          <div class="usecase-card__tags">
+            <span>GPU</span><span>VRAM</span><span>CUDA</span>
+          </div>
+        </div>
+
+        <div class="usecase-card reveal reveal--delay-5">
+          <div class="usecase-card__icon">🧑‍💼</div>
+          <h3 class="usecase-card__title">Office & Web</h3>
+          <p class="usecase-card__desc">Understand efficiency and suitability for everyday productivity.</p>
+          <div class="usecase-card__tags">
+            <span>Battery</span><span>Speed</span><span>Value</span>
+          </div>
+        </div>
+
+        <div class="usecase-card reveal reveal--delay-6">
+          <div class="usecase-card__icon">🎓</div>
+          <h3 class="usecase-card__title">Student Workloads</h3>
+          <p class="usecase-card__desc">Evaluate practical performance and value for study and everyday use.</p>
+          <div class="usecase-card__tags">
+            <span>Price</span><span>Battery</span><span>Future</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ The Simple 3-Step Experience ═══ -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          The Experience
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">Three Steps. <span class="hero__title-accent">Complete Clarity.</span></h2>
+      </div>
+
+      <div class="experience-timeline" id="expTimeline">
+        <!-- Step 1 -->
+        <div class="exp-step reveal reveal--delay-1" id="expStep1">
+          <div class="exp-step__marker">
+            <span class="exp-step__num">01</span>
+            <div class="exp-step__connector"></div>
+          </div>
+          <div class="exp-step__content">
+            <h3 class="exp-step__title">Enter Your Specifications</h3>
+            <p class="exp-step__desc">"Tell LapScore about your laptop."</p>
+            <div class="exp-step__preview exp-step__preview--inputs">
+              <div class="exp-input-pill">CPU</div>
+              <div class="exp-input-pill">GPU</div>
+              <div class="exp-input-pill">RAM</div>
+              <div class="exp-input-pill">Storage</div>
+              <div class="exp-input-pill">Display</div>
+              <div class="exp-input-pill">Battery</div>
+              <div class="exp-input-pill">Price</div>
+              <div class="exp-input-pill">Budget</div>
+              <div class="exp-input-pill">Usage</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="exp-step reveal reveal--delay-2" id="expStep2">
+          <div class="exp-step__marker">
+            <span class="exp-step__num">02</span>
+            <div class="exp-step__connector"></div>
+          </div>
+          <div class="exp-step__content">
+            <h3 class="exp-step__title">Let AI Analyze</h3>
+            <p class="exp-step__desc">"Your configuration is transformed into an intelligent performance and value profile."</p>
+            <div class="exp-step__preview exp-step__preview--process" id="aiProcessing">
+              <div class="exp-process-step" data-pstep="1">
+                <span class="exp-process-dot"></span>
+                <span>Scanning</span>
+              </div>
+              <div class="exp-process-step" data-pstep="2">
+                <span class="exp-process-dot"></span>
+                <span>Comparing</span>
+              </div>
+              <div class="exp-process-step" data-pstep="3">
+                <span class="exp-process-dot"></span>
+                <span>Evaluating</span>
+              </div>
+              <div class="exp-process-step" data-pstep="4">
+                <span class="exp-process-dot"></span>
+                <span>Calculating</span>
+              </div>
+              <div class="exp-process-step exp-process-step--final" data-pstep="5">
+                <span class="exp-process-dot"></span>
+                <span>Complete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="exp-step reveal reveal--delay-3" id="expStep3">
+          <div class="exp-step__marker">
+            <span class="exp-step__num">03</span>
+          </div>
+          <div class="exp-step__content">
+            <h3 class="exp-step__title">Get Your Complete Report</h3>
+            <p class="exp-step__desc">"Everything you need to know — in one intelligent dashboard."</p>
+            <div class="exp-step__preview exp-step__preview--dashboard">
+              <div class="exp-dash-item exp-dash-item--main">
+                <span class="exp-dash-item__label">Overall Score</span>
+                <span class="exp-dash-item__val">847</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">AI Verdict</span>
+                <span class="exp-dash-item__val exp-dash-item__val--green">Excellent</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Value Score</span>
+                <span class="exp-dash-item__val">91</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Components</span>
+                <span class="exp-dash-item__val">6 Analyzed</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Bottlenecks</span>
+                <span class="exp-dash-item__val exp-dash-item__val--gold">1 Found</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Battery</span>
+                <span class="exp-dash-item__val">7.2 hrs</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Future-Ready</span>
+                <span class="exp-dash-item__val exp-dash-item__val--green">4+ Years</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Upgrades</span>
+                <span class="exp-dash-item__val">3 Suggestions</span>
+              </div>
+              <div class="exp-dash-item">
+                <span class="exp-dash-item__label">Alternatives</span>
+                <span class="exp-dash-item__val">5 Options</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ Section ═══ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__eyebrow">
+          <span class="section__eyebrow-line"></span>
+          FAQ
+          <span class="section__eyebrow-line"></span>
+        </div>
+        <h2 class="section__title">Questions? <span class="hero__title-accent">Answered.</span></h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal reveal--delay-1">
+          <button class="faq-item__question" aria-expanded="false" aria-controls="faq-answer-1">
+            <span>What exactly does LapScore do?</span>
+            <svg class="faq-item__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__answer" id="faq-answer-1">
+            <p>LapScore analyzes your laptop's complete hardware configuration — CPU, GPU, RAM, storage, display, battery and price — to generate an intelligent overall score out of 1000. It evaluates performance, value, efficiency, and future-readiness so you can understand exactly what your laptop is capable of.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal--delay-2">
+          <button class="faq-item__question" aria-expanded="false" aria-controls="faq-answer-2">
+            <span>Is LapScore free?</span>
+            <svg class="faq-item__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__answer" id="faq-answer-2">
+            <p>Yes! LapScore is completely free to use. Enter your specs and get your full analysis instantly — no sign-up required.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal--delay-3">
+          <button class="faq-item__question" aria-expanded="false" aria-controls="faq-answer-3">
+            <span>How accurate is the scoring?</span>
+            <svg class="faq-item__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__answer" id="faq-answer-3">
+            <p>LapScore uses data-driven algorithms to evaluate hardware configurations relative to real-world workloads. While no scoring system is perfect, our analysis provides meaningful, comparative insights to help inform your decisions.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal--delay-4">
+          <button class="faq-item__question" aria-expanded="false" aria-controls="faq-answer-4">
+            <span>Can I compare multiple laptops?</span>
+            <svg class="faq-item__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__answer" id="faq-answer-4">
+            <p>Yes. Simply run LapScore on each laptop's specs and compare the resulting scores, value assessments and future-readiness ratings side by side.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal--delay-5">
+          <button class="faq-item__question" aria-expanded="false" aria-controls="faq-answer-5">
+            <span>What does the "Future-Readiness" score mean?</span>
+            <svg class="faq-item__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__answer" id="faq-answer-5">
+            <p>Future-Readiness estimates how long your laptop's hardware configuration may remain capable of handling evolving software demands, based on current trends and workload requirements. It's an estimate, not a guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Final Cinematic CTA ═══ -->
+  <section class="cinematic-cta" id="final-cta">
+    <div class="cinematic-cta__glow" aria-hidden="true"></div>
+    <div class="cinematic-cta__glow cinematic-cta__glow--gold" aria-hidden="true"></div>
+
+    <!-- Floating Laptop -->
+    <div class="cinematic-cta__laptop" aria-hidden="true">
+      <div class="cinematic-cta__laptop-body">
+        <div class="cinematic-cta__laptop-screen">
+          <div class="cinematic-cta__screen-content">
+            <span class="cinematic-cta__screen-score">LS</span>
+          </div>
+        </div>
+      </div>
+      <div class="cinematic-cta__laptop-base"></div>
+    </div>
+
+    <div class="container cinematic-cta__content">
+      <p class="cinematic-cta__pre reveal">Your Laptop Has a Story.</p>
+      <h2 class="cinematic-cta__headline reveal reveal--delay-1">Find Out What It <span class="hero__title-accent">Says.</span></h2>
+      <p class="cinematic-cta__desc reveal reveal--delay-2">Turn complicated specifications into a clear understanding of performance, value, efficiency and future potential.</p>
+      <div class="cinematic-cta__actions reveal reveal--delay-3">
+        <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--hero-primary btn--xl">
+          <span class="btn__shine"></span>
+          <span class="btn__text">Check Your Laptop Score</span>
+          <span class="btn__arrow">→</span>
+          <span class="btn__ripple-container"></span>
+        </a>
+        <a href="#features" class="btn btn--outline btn--large cinematic-cta__secondary">
+          Explore Features
+        </a>
+      </div>
+      <p class="cinematic-cta__trust reveal reveal--delay-4">Make smarter laptop decisions with data-driven analysis instead of marketing claims.</p>
+    </div>
+  </section>
+  </main>
+
+  <!-- ═══ Premium Footer ═══ -->
+  <footer class="footer-premium">
+    <div class="container">
+      <div class="footer-premium__inner">
+        <div class="footer-premium__brand">
+          <div class="footer-premium__logo">
+            <div class="nav__logo-icon" style="width:32px;height:32px;font-size:0.75rem;">LS</div>
+            <span class="footer-premium__logo-text">Lap<span class="nav__logo-accent">Score</span></span>
+          </div>
+          <p class="footer-premium__tagline">AI-Powered Laptop Performance, Value & Future-Readiness Analyzer</p>
+        </div>
+
+        <nav class="footer-premium__nav" aria-label="Footer navigation">
+          <a href="#home" class="footer-premium__link">Home</a>
+          <a href="#features" class="footer-premium__link">Features</a>
+          <a href="#how-it-works" class="footer-premium__link">How It Works</a>
+          <a href="Check%20Your%20Laptop%20Score.html" class="footer-premium__link">Check Score</a>
+          <a href="#" class="footer-premium__link">Privacy</a>
+          <a href="#" class="footer-premium__link">Terms</a>
+        </nav>
+
+        <div class="footer-premium__cta">
+          <a href="Check%20Your%20Laptop%20Score.html" class="btn btn--primary">
+            Analyze My Laptop
+            <span class="btn__arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-premium__bottom">
+        <p class="footer-premium__copy">© 2026 LapScore. AI-Powered Laptop Analysis.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
